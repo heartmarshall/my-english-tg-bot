@@ -1,0 +1,15 @@
+services:
+  bot:
+    build: .
+    env_file: .env
+    environment:
+      - BACKEND_URL=http://backend:8080
+    networks:
+      - tg-bot-net
+
+networks:
+  tg-bot-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.10.10.0/24
